@@ -55,6 +55,7 @@ cp -a "$SRC"/Makefile "$SRC"/control "$SRC"/*.plist "$SRC"/*.m "$SRC"/*.h "$SRC"
 shopt -u nullglob
 if [ -d "$SRC/layout" ]; then cp -a "$SRC/layout" "$BUILD/"; fi
 chmod -R u+rwX,go+rX,go-w "$BUILD"
+if [ -f "$BUILD/layout/DEBIAN/postinst" ]; then chmod 0755 "$BUILD/layout/DEBIAN/postinst"; fi
 
 cd "$BUILD"
 make clean || true
