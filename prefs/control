@@ -1,0 +1,10 @@
+Package: com.local.solar.prefs
+Name: Solar Preferences
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: PreferenceLoader settings pane for the Solar lock screen clock tweak.
+Maintainer: local
+Author: local
+Section: Tweaks
+Depends: firmware (>= 15.0), preferenceloader
+Icon: file:///var/jb/Library/PreferenceBundles/SolarPrefs.bundle/package-icon.png

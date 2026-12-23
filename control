@@ -1,0 +1,9 @@
+Package: com.local.solar
+Name: Solar
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Lightweight open-source lock screen clock, date and widget customizer.
+Maintainer: local
+Author: local
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate | ellekit

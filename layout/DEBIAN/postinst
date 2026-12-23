@@ -1,0 +1,19 @@
+#!/bin/sh
+# Solar: avoid drawing two lock screen clocks at once.
+DIR=/var/jb/Library/MobileSubstrate/DynamicLibraries
+
+# Remove files from the earlier LunarOpen test build if present.
+rm -f "$DIR/LunarOpen.dylib" "$DIR/LunarOpen.plist"
+
+# Temporarily disable the original Lunar dylib the same way iCleaner does.
+if [ -f "$DIR/Lunar.dylib" ] && [ ! -f "$DIR/Lunar.disabled" ]; then
+    mv "$DIR/Lunar.dylib" "$DIR/Lunar.disabled" || true
+fi
+
+# Carry over the test prefs written under the old LunarOpen domain.
+PREFS=/var/mobile/Library/Preferences
+if [ ! -f "$PREFS/com.local.solar.plist" ] && [ -f "$PREFS/com.local.lunaropen.plist" ]; then
+    cp "$PREFS/com.local.lunaropen.plist" "$PREFS/com.local.solar.plist" || true
+    chown mobile:mobile "$PREFS/com.local.solar.plist" 2>/dev/null || true
+fi
+exit 0

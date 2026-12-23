@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>Solar</string>
+	<key>items</key>
+	<array>
+		<!-- Clock & Date -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Clock &amp; Date</string>
+			<key>footerText</key>
+			<string>Date Format uses Unicode date patterns, for example MMMM d, EEEE. Changes apply live — no respring needed.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Date Format</string>
+			<key>key</key>
+			<string>dateFormat</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>MMMM d, EEEE</string>
+			<key>placeholder</key>
+			<string>MMMM d, EEEE</string>
+			<key>noAutoCorrect</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Show Seconds</string>
+			<key>key</key>
+			<string>showSeconds</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Show Milliseconds (60 Hz)</string>
+			<key>key</key>
+			<string>showMilliseconds</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Show Date Sun/Moon Icon</string>
+			<key>key</key>
+			<string>showDateIcon</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Show AM/PM</string>
+			<key>key</key>
+			<string>showAMPM</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>label</key>
+			<string>Alignment</string>
+			<key>key</key>
+			<string>textAlignment</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>right</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>validTitles</key>
+			<array>
+				<string>Left</string>
+				<string>Center</string>
+				<string>Right</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string>left</string>
+				<string>center</string>
+				<string>right</string>
+			</array>
+		</dict>
+
+		<!-- Sizes & Position: native PSSliderCell rows labelled by their group header -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Clock Size</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>timeSize</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<real>55</real>
+			<key>min</key>
+			<real>8</real>
+			<key>max</key>
+			<real>120</real>
+			<key>showValue</key>
+			<true/>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Date Size</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>dateSize</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<real>22</real>
+			<key>min</key>
+			<real>8</real>
+			<key>max</key>
+			<real>80</real>
+			<key>showValue</key>
+			<true/>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Top Spacing</string>
+			<key>footerText</key>
+			<string>Points down from the top of the screen (0–260).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>topSpacing</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<real>75</real>
+			<key>min</key>
+			<real>0</real>
+			<key>max</key>
+			<real>260</real>
+			<key>showValue</key>
+			<true/>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+
+		<!-- Opacity -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Clock Opacity</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>timeOpacity</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<real>0.8</real>
+			<key>min</key>
+			<real>0</real>
+			<key>max</key>
+			<real>1</real>
+			<key>showValue</key>
+			<true/>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Date Opacity</string>
+			<key>footerText</key>
+			<string>The default Date Opacity of 0.50 makes white look gray.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>dateOpacity</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<real>0.5</real>
+			<key>min</key>
+			<real>0</real>
+			<key>max</key>
+			<real>1</real>
+			<key>showValue</key>
+			<true/>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+
+		<!-- Colors -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Colors</string>
+			<key>footerText</key>
+			<string>Tap a color to open the system color picker. Changes apply live. The Opacity sliders above control transparency.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>cellClass</key>
+			<string>SOLColorCell</string>
+			<key>label</key>
+			<string>Clock Color</string>
+			<key>key</key>
+			<string>clockColor</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>FFFFFF</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>cellClass</key>
+			<string>SOLColorCell</string>
+			<key>label</key>
+			<string>Date Color</string>
+			<key>key</key>
+			<string>dateColor</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>FFFFFF</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Match Wallpaper Colors</string>
+			<key>key</key>
+			<string>enableWallColors</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<false/>
+		</dict>
+
+		<!-- Widget -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Widget</string>
+			<key>footerText</key>
+			<string>Battery shows the battery percentage. Weather shows the current temperature. Winners Phrase shows a short original line. Show Icons adds SF Symbols next to the widget.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Enable Widget</string>
+			<key>key</key>
+			<string>enableWidget</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>label</key>
+			<string>Widget</string>
+			<key>key</key>
+			<string>widget</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>battery</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>validTitles</key>
+			<array>
+				<string>Battery</string>
+				<string>Weather</string>
+				<string>Winners Phrase</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string>battery</string>
+				<string>weather</string>
+				<string>winnersphrase</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Show Icons</string>
+			<key>key</key>
+			<string>showIcons</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<true/>
+		</dict>
+
+		<!-- Custom Fonts -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Custom Fonts</string>
+			<key>footerText</key>
+			<string>Optional: enable custom fonts, then enter a PostScript name or a font file name found in /var/mobile/.Lunar/Fonts (for example AvenirNext-Regular).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Enable Custom Fonts</string>
+			<key>key</key>
+			<string>enableCustomFonts</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Custom Font Name</string>
+			<key>key</key>
+			<string>customFontName</string>
+			<key>defaults</key>
+			<string>com.local.solar</string>
+			<key>default</key>
+			<string>None</string>
+			<key>placeholder</key>
+			<string>None</string>
+			<key>noAutoCorrect</key>
+			<true/>
+		</dict>
+	</array>
+</dict>
+</plist>

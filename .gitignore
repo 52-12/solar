@@ -1,0 +1,35 @@
+# build outputs
+.theos/
+packages/
+provider/packages/
+prefs/packages/
+*.deb
+*.dylib
+*.o
+*.orig
+
+# throwaway probes
+provtest/
+
+# logs / captures / screenshots
+*.log
+*.ips
+*.png
+*.jpeg
+*.jpg
+# ...except the published app/package icon assets
+!prefs/Resources/icon*.png
+!prefs/Resources/package-icon.png
+!prefs/artwork/
+!prefs/artwork/*.png
+docs/crash-*
+docs/mcp_screen.*
+docs/cycle_tests/
+docs/frida-raw/
+docs/re/
+tools/profile_*.json
+tools/edit_probe.log
+tools/posterboard.log
+*.bin
+__pycache__/
+*.pyc
