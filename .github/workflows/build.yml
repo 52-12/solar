@@ -1,0 +1,71 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build tweak package
+        run: |
+          sudo env SRC="$GITHUB_WORKSPACE" OUT="$GITHUB_WORKSPACE/packages" \
+            bash "$GITHUB_WORKSPACE/build-in-docker.sh"
+
+      - name: Build preferences package
+        run: |
+          sudo env SRC="$GITHUB_WORKSPACE/prefs" OUT="$GITHUB_WORKSPACE/prefs/packages" \
+            bash "$GITHUB_WORKSPACE/prefs/build-in-docker.sh"
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: solar-debs
+          path: |
+            packages/*.deb
+            prefs/packages/*.deb
+          if-no-files-found: error
+
+      - name: Read version
+        id: version
+        run: |
+          version="$(awk '/^Version:/{print $2; exit}' control | tr -d '\r[:space:]')"
+          if [ -z "$version" ]; then
+            echo "Could not read Version from control" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="v${{ steps.version.outputs.version }}"
+          fi
+          echo "Release tag: $tag"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "Solar $tag" \
+              --generate-notes
+          fi
+          gh release upload "$tag" \
+            packages/*.deb \
+            prefs/packages/*.deb \
+            --clobber
