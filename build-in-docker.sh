@@ -14,7 +14,18 @@ fi
 
 export THEOS=/opt/theos
 if [ ! -d "$THEOS/.git" ]; then
+  echo "== downloading Theos"
   git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+fi
+
+if [ ! -x "$THEOS/toolchain/linux/iphone/bin/clang" ]; then
+  echo "== downloading iOS toolchain"
+  mkdir -p "$THEOS/toolchain"
+  case "$(uname -m)" in
+    x86_64|aarch64) tc="iOSToolchain-$(uname -m).tar.xz" ;;
+    *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+  esac
+  curl -fL "https://github.com/L1ghtmann/llvm-project/releases/latest/download/$tc" | tar -xJ -C "$THEOS/toolchain"
 fi
 
 mkdir -p "$THEOS/sdks"
