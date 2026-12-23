@@ -1,3 +1,5 @@
+<img src="prefs/Resources/package-icon.png" width="128" alt="Solar icon">
+
 # Solar
 
 A lightweight, original, open-source (MIT) lock screen clock, date, and widget customizer for rootless jailbroken iOS 15–16.
